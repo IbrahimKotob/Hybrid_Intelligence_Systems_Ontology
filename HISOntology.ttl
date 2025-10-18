@@ -1,0 +1,660 @@
+@prefix : <http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@base <http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/> .
+
+<http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology> rdf:type owl:Ontology .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#EvaluatedBy
+:EvaluatedBy rdf:type owl:ObjectProperty ;
+             rdfs:domain :Hybrid_Intelligence_Systems ;
+             rdfs:range :AI_Model_Evaluation .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#PerformsTask
+:PerformsTask rdf:type owl:ObjectProperty ;
+              rdfs:domain :Hybrid_Intelligence_Systems ;
+              rdfs:range :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/isDesignedToSolve
+:isDesignedToSolve rdf:type owl:ObjectProperty ;
+                   rdfs:domain :System ;
+                   rdfs:range :Task .
+
+
+###  https://symb.olic.ai/RelyOn
+<https://symb.olic.ai/RelyOn> rdf:type owl:ObjectProperty ;
+                              rdfs:domain :Hybrid_Intelligence_Systems ;
+                              rdfs:range <https://symb.olic.ai/Artificial_Intelligence_Systems> .
+
+
+#################################################################
+#    Classes
+#################################################################
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Evaluation_Measure
+:Evaluation_Measure rdf:type owl:Class ;
+                    rdfs:subClassOf :AI_Model_Evaluation .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/AI_Benchmarks
+:AI_Benchmarks rdf:type owl:Class ;
+               rdfs:subClassOf :Benchmark ;
+               rdfs:isDefinedBy "AI benchmarks provide a way to quantitatively compare different AI models or systems on a specific problem. A benchmark usually involves an automated process which can be applied to a model and which results in a quantitative score. This score provides an easy way to compare the performance of different models." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/AI_Model_Evaluation
+:AI_Model_Evaluation rdf:type owl:Class ;
+                     rdfs:subClassOf :Evaluation ;
+                     rdfs:isDefinedBy "Model evaluation is the process of using different evaluation metrics to understand An AI  model’s performance, as well as its strengths and weaknesses. Model evaluation is important to assess the efficacy of a model during initial research phases, and it also plays a role in model monitoring." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Agriculture
+:Agriculture rdf:type owl:Class ;
+             rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Benchmark
+:Benchmark rdf:type owl:Class ;
+           rdfs:subClassOf :AI_Model_Evaluation ;
+           rdfs:isDefinedBy "A standard or point of reference against which things may be compared." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Business
+:Business rdf:type owl:Class ;
+          rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Domain_Specific_Task
+:Domain_Specific_Task rdf:type owl:Class ;
+                      rdfs:subClassOf :Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Evaluation
+:Evaluation rdf:type owl:Class ;
+            rdfs:isDefinedBy "The making of a judgement about the amount, number, or value of something; assessment." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Evolutionary_Reinforcement_Learning
+:Evolutionary_Reinforcement_Learning rdf:type owl:Class ;
+                                     owl:equivalentClass [ owl:intersectionOf ( <https://symb.olic.ai/Reinforcement_Learning_Hybrids>
+                                                                                [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                  owl:someValuesFrom <https://symb.olic.ai/Evolutionary_Computation_Systems>
+                                                                                ]
+                                                                                [ rdf:type owl:Restriction ;
+                                                                                  owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                  owl:someValuesFrom <https://symb.olic.ai/Reinforced_Learning_Systems>
+                                                                                ]
+                                                                              ) ;
+                                                           rdf:type owl:Class
+                                                         ] ;
+                                     rdfs:subClassOf <https://symb.olic.ai/Reinforcement_Learning_Hybrids> ;
+                                     rdfs:isDefinedBy "Evolutionary Reinforcement Learning integrates Evolutionary Algorithms with reinforcement learning. It has been introduced to address the limitations of each method." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Expert_Systems
+:Expert_Systems rdf:type owl:Class ;
+                rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                rdfs:isDefinedBy "In artificial intelligence (AI), an expert system is a computer system emulating the decision-making ability of a human expert.[1] Expert systems are designed to solve complex problems by reasoning through bodies of knowledge, represented mainly as if–then rules rather than through conventional procedural programming code." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Fuzzy_Reinforcement_Learning
+:Fuzzy_Reinforcement_Learning rdf:type owl:Class ;
+                              owl:equivalentClass [ owl:intersectionOf ( <https://symb.olic.ai/Reinforcement_Learning_Hybrids>
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                           owl:someValuesFrom <https://symb.olic.ai/Fuzzy_Logic_Systems>
+                                                                         ]
+                                                                         [ rdf:type owl:Restriction ;
+                                                                           owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                           owl:someValuesFrom <https://symb.olic.ai/Reinforced_Learning_Systems>
+                                                                         ]
+                                                                       ) ;
+                                                    rdf:type owl:Class
+                                                  ] ;
+                              rdfs:isDefinedBy "Fuzzy reinforcement learning is the result of combining fuzzy systems as a comprehensive approximator and reinforcement learning method." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Health_Care
+:Health_Care rdf:type owl:Class ;
+             rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Hybrid_Intelligence_Systems
+:Hybrid_Intelligence_Systems rdf:type owl:Class ;
+                             rdfs:subClassOf :Intelligent_Systems ;
+                             rdfs:isDefinedBy "Hybrid intelligent system denotes a software system which employs, in parallel, a combination of methods and techniques from artificial intelligence subfields" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Intelligent_Systems
+:Intelligent_Systems rdf:type owl:Class ;
+                     owl:equivalentClass [ owl:intersectionOf ( :System
+                                                                [ rdf:type owl:Restriction ;
+                                                                  owl:onProperty :isDesignedToSolve ;
+                                                                  owl:someValuesFrom :Domain_Specific_Task
+                                                                ]
+                                                              ) ;
+                                           rdf:type owl:Class
+                                         ] ;
+                     rdfs:subClassOf :System ;
+                     rdfs:isDefinedBy "Intelligent systems represent a broad class of systems equipped with algorithms that can perform tasks typically requiring human intelligence." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Law
+:Law rdf:type owl:Class ;
+     rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Management
+:Management rdf:type owl:Class ;
+            rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Manufacturing
+:Manufacturing rdf:type owl:Class ;
+               rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Neural_Reinforcement_Learning
+:Neural_Reinforcement_Learning rdf:type owl:Class ;
+                               owl:equivalentClass [ owl:intersectionOf ( <https://symb.olic.ai/Reinforcement_Learning_Hybrids>
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                            owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                          ]
+                                                                          [ rdf:type owl:Restriction ;
+                                                                            owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                            owl:someValuesFrom <https://symb.olic.ai/Reinforced_Learning_Systems>
+                                                                          ]
+                                                                        ) ;
+                                                     rdf:type owl:Class
+                                                   ] ;
+                               rdfs:subClassOf <https://symb.olic.ai/Reinforcement_Learning_Hybrids> ;
+                               rdfs:isDefinedBy "Neural networks play a crucial role in reinforcement learning (RL) by serving as powerful function approximators that enable agents to make decisions in complex environments." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Security
+:Security rdf:type owl:Class ;
+          rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Smart_System
+:Smart_System rdf:type owl:Class ;
+              rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Software_Development
+:Software_Development rdf:type owl:Class ;
+                      rdfs:subClassOf :Domain_Specific_Task .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Symbolic_Reinforcement_Learning
+:Symbolic_Reinforcement_Learning rdf:type owl:Class ;
+                                 owl:equivalentClass [ owl:intersectionOf ( <https://symb.olic.ai/Reinforcement_Learning_Hybrids>
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                              owl:someValuesFrom <https://symb.olic.ai/Reinforced_Learning_Systems>
+                                                                            ]
+                                                                            [ rdf:type owl:Restriction ;
+                                                                              owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                              owl:someValuesFrom <https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems>
+                                                                            ]
+                                                                          ) ;
+                                                       rdf:type owl:Class
+                                                     ] ;
+                                 rdfs:subClassOf <https://symb.olic.ai/Reinforcement_Learning_Hybrids> ;
+                                 rdfs:isDefinedBy """Symbolic Reinforcement Learning is an approach where deep neural networks trans-
+form raw perceptual data into a symbolic representation which is then fed to
+a symbolic module.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/System
+:System rdf:type owl:Class ;
+        rdfs:isDefinedBy "a set of things working together as parts of a mechanism or an interconnecting network; a complex whole." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Task
+:Task rdf:type owl:Class ;
+      rdfs:isDefinedBy "a piece of work to be done or undertaken." .
+
+
+###  https://symb.olic.ai/Artificial_Intelligence_Systems
+<https://symb.olic.ai/Artificial_Intelligence_Systems> rdf:type owl:Class ;
+                                                       rdfs:subClassOf :Intelligent_Systems ;
+                                                       rdfs:isDefinedBy "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence" .
+
+
+###  https://symb.olic.ai/Connectionist_Expert_Systems
+<https://symb.olic.ai/Connectionist_Expert_Systems> rdf:type owl:Class ;
+                                                    owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                               [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                 owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                                               ]
+                                                                                               [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                 owl:someValuesFrom <https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems>
+                                                                                               ]
+                                                                                             ) ;
+                                                                          rdf:type owl:Class
+                                                                        ] ;
+                                                    rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                                    rdfs:isDefinedBy "Connectionist expert systems are artificial neural network (ANN) based expert systems where the ANN generates inferencing rules e.g., fuzzy-multi layer perceptron where linguistic and natural form of inputs are used." .
+
+
+###  https://symb.olic.ai/Evolutionary_Computation_Systems
+<https://symb.olic.ai/Evolutionary_Computation_Systems> rdf:type owl:Class ;
+                                                        rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                                        rdfs:isDefinedBy "Evolutionary computation from computer science is a family of algorithms for global optimization inspired by biological evolution, and the subfield of artificial intelligence and soft computing studying these algorithms." .
+
+
+###  https://symb.olic.ai/Evolutionary_Neural_Networks
+<https://symb.olic.ai/Evolutionary_Neural_Networks> rdf:type owl:Class ;
+                                                    owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                               [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                 owl:someValuesFrom <https://symb.olic.ai/Evolutionary_Computation_Systems>
+                                                                                               ]
+                                                                                               [ rdf:type owl:Restriction ;
+                                                                                                 owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                 owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                                               ]
+                                                                                             ) ;
+                                                                          rdf:type owl:Class
+                                                                        ] ;
+                                                    rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                                    rdfs:isDefinedBy "Neuroevolution, or neuro-evolution, is a form of artificial intelligence that uses evolutionary algorithms to generate artificial neural networks (ANN), parameters, and rules. It is most commonly applied in artificial life, general game playing and evolutionary robotics." .
+
+
+###  https://symb.olic.ai/Fuzzy_Expert_Systems
+<https://symb.olic.ai/Fuzzy_Expert_Systems> rdf:type owl:Class ;
+                                            owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                       [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                         owl:someValuesFrom :Expert_Systems
+                                                                                       ]
+                                                                                       [ rdf:type owl:Restriction ;
+                                                                                         owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                         owl:someValuesFrom <https://symb.olic.ai/Fuzzy_Logic_Systems>
+                                                                                       ]
+                                                                                     ) ;
+                                                                  rdf:type owl:Class
+                                                                ] ;
+                                            rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                            rdfs:isDefinedBy "A fuzzy control system is a control system based on fuzzy logic – a mathematical system that analyzes analog input values in terms of logical variables that take on continuous values between 0 and 1, in contrast to classical or digital logic, which operates on discrete values of either 1 or 0 (true or false, respectively)." .
+
+
+###  https://symb.olic.ai/Fuzzy_Logic_Systems
+<https://symb.olic.ai/Fuzzy_Logic_Systems> rdf:type owl:Class ;
+                                           rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                           rdfs:isDefinedBy "Fuzzy logic is based on the observation that people make decisions based on imprecise and non-numerical information." .
+
+
+###  https://symb.olic.ai/Genetic_Fuzzy_Systems
+<https://symb.olic.ai/Genetic_Fuzzy_Systems> rdf:type owl:Class ;
+                                             owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                        [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                          owl:someValuesFrom <https://symb.olic.ai/Evolutionary_Computation_Systems>
+                                                                                        ]
+                                                                                        [ rdf:type owl:Restriction ;
+                                                                                          owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                          owl:someValuesFrom <https://symb.olic.ai/Fuzzy_Logic_Systems>
+                                                                                        ]
+                                                                                      ) ;
+                                                                   rdf:type owl:Class
+                                                                 ] ;
+                                             rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                             rdfs:isDefinedBy "In computer science and operations research, Genetic fuzzy systems are fuzzy systems constructed by using genetic algorithms or genetic programming, which mimic the process of natural evolution, to identify its structure and parameters." .
+
+
+###  https://symb.olic.ai/Hybrid_Connectionist_Symbolic_Models
+<https://symb.olic.ai/Hybrid_Connectionist_Symbolic_Models> rdf:type owl:Class ;
+                                                            owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                                       [ rdf:type owl:Restriction ;
+                                                                                                         owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                         owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                                                       ]
+                                                                                                       [ rdf:type owl:Restriction ;
+                                                                                                         owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                                         owl:someValuesFrom <https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems>
+                                                                                                       ]
+                                                                                                     ) ;
+                                                                                  rdf:type owl:Class
+                                                                                ] ;
+                                                            rdfs:subClassOf <https://symb.olic.ai/Reinforcement_Learning_Hybrids> ;
+                                                            rdfs:isDefinedBy "Hybrid connectionist expert systems denote a software system which employs, in parallel, a combination of methods and techniques from artificial intelligence subfields." .
+
+
+###  https://symb.olic.ai/Neural_Networks_Systems
+<https://symb.olic.ai/Neural_Networks_Systems> rdf:type owl:Class ;
+                                               rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                               rdfs:isDefinedBy "A neural network consists of connected units or nodes called artificial neurons, which loosely model the neurons in the brain. Artificial neuron models that mimic biological neurons more closely have also been recently investigated and shown to significantly improve performance." .
+
+
+###  https://symb.olic.ai/Neuro-fuzzy_Systems
+<https://symb.olic.ai/Neuro-fuzzy_Systems> rdf:type owl:Class ;
+                                           owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                        owl:someValuesFrom <https://symb.olic.ai/Fuzzy_Logic_Systems>
+                                                                                      ]
+                                                                                      [ rdf:type owl:Restriction ;
+                                                                                        owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                        owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                                      ]
+                                                                                    ) ;
+                                                                 rdf:type owl:Class
+                                                               ] ;
+                                           rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                           rdfs:isDefinedBy "Neuro-fuzzy system (the more popular term is used henceforth) incorporates the human-like reasoning style of fuzzy systems through the use of fuzzy sets and a linguistic model consisting of a set of IF-THEN fuzzy rules." .
+
+
+###  https://symb.olic.ai/Neuro-symbolic_Systems
+<https://symb.olic.ai/Neuro-symbolic_Systems> rdf:type owl:Class ;
+                                              owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                         [ rdf:type owl:Restriction ;
+                                                                                           owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                           owl:someValuesFrom <https://symb.olic.ai/Neural_Networks_Systems>
+                                                                                         ]
+                                                                                         [ rdf:type owl:Restriction ;
+                                                                                           owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                           owl:someValuesFrom <https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems>
+                                                                                         ]
+                                                                                       ) ;
+                                                                    rdf:type owl:Class
+                                                                  ] ;
+                                              rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                              rdfs:isDefinedBy "Neuro-symbolic AI is a type of artificial intelligence that integrates neural and symbolic AI architectures to address the weaknesses of each, providing a robust AI capable of reasoning, learning, and cognitive modeling. As argued by Leslie Valiant[1] and others,[2][3] the effective construction of rich computational cognitive models demands the combination of symbolic reasoning and efficient machine learning." .
+
+
+###  https://symb.olic.ai/Reinforced_Learning_Systems
+<https://symb.olic.ai/Reinforced_Learning_Systems> rdf:type owl:Class ;
+                                                   rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                                   rdfs:isDefinedBy "Reinforcement learning (RL) is an interdisciplinary area of machine learning and optimal control concerned with how an intelligent agent should take actions in a dynamic environment in order to maximize a reward signal." .
+
+
+###  https://symb.olic.ai/Reinforcement_Learning_Hybrids
+<https://symb.olic.ai/Reinforcement_Learning_Hybrids> rdf:type owl:Class ;
+                                                      rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                                      rdfs:isDefinedBy "Machine learning approaches that combine Reinforcement Learning as well as some other Artificial Intelligence System." .
+
+
+###  https://symb.olic.ai/Rough_Fuzzy_Hybridization
+<https://symb.olic.ai/Rough_Fuzzy_Hybridization> rdf:type owl:Class ;
+                                                 owl:equivalentClass [ owl:intersectionOf ( :Hybrid_Intelligence_Systems
+                                                                                            [ rdf:type owl:Restriction ;
+                                                                                              owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                              owl:someValuesFrom <https://symb.olic.ai/Fuzzy_Logic_Systems>
+                                                                                            ]
+                                                                                            [ rdf:type owl:Restriction ;
+                                                                                              owl:onProperty <https://symb.olic.ai/RelyOn> ;
+                                                                                              owl:someValuesFrom <https://symb.olic.ai/Rough_Set_Systems>
+                                                                                            ]
+                                                                                          ) ;
+                                                                       rdf:type owl:Class
+                                                                     ] ;
+                                                 rdfs:subClassOf :Hybrid_Intelligence_Systems ;
+                                                 rdfs:isDefinedBy "Rough fuzzy hybridization is a method of hybrid intelligent system or soft computing, where Fuzzy set theory is used for linguistic representation of patterns, leading to a fuzzy granulation of the feature space." .
+
+
+###  https://symb.olic.ai/Rough_Set_Systems
+<https://symb.olic.ai/Rough_Set_Systems> rdf:type owl:Class ;
+                                         rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                         rdfs:isDefinedBy "The tuple composed of the lower and upper approximation is called a rough set; thus, a rough set is composed of two crisp sets, one representing a lower boundary of the target set , and the other representing an upper boundary of the target set ." .
+
+
+###  https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems
+<https://symb.olic.ai/Symbolic_Artificial_Intelligence_Systems> rdf:type owl:Class ;
+                                                                rdfs:subClassOf <https://symb.olic.ai/Artificial_Intelligence_Systems> ;
+                                                                rdfs:isDefinedBy "Symbolic AI used tools such as logic programming, production rules, semantic nets and frames, and it developed applications such as knowledge-based systems" .
+
+
+#################################################################
+#    Individuals
+#################################################################
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#ARC
+:ARC rdf:type owl:NamedIndividual ,
+              :AI_Benchmarks ;
+     rdfs:isDefinedBy "A benchmark testing abstract reasoning and pattern recognition inspired by human IQ tests. It evaluates a system’s ability to infer rules and generalize from examples, closely aligning with human problem-solving in hybrid reasoning scenarios." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#AUC_ROC
+:AUC_ROC rdf:type owl:NamedIndividual ,
+                  :Evaluation_Measure ;
+         rdfs:isDefinedBy "AUC-ROC curve is a graph used to check how well a binary classification model works. It helps us to understand how well the model separates the positive cases from the negative cases at different threshold level." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Accuracy
+:Accuracy rdf:type owl:NamedIndividual ,
+                   :Evaluation_Measure ;
+          rdfs:isDefinedBy "Accuracy in AI refers to the measure of an AI system's performance. It is the proportion of true results (both true positives and true negatives) among the total number of cases examined." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#BIG_bench
+:BIG_bench rdf:type owl:NamedIndividual ,
+                    :AI_Benchmarks ;
+           rdfs:isDefinedBy "A large collection of tasks designed to test the reasoning, comprehension, and general intelligence of large language models. It measures abilities across topics such as logical reasoning, ethics, mathematics, and social understanding" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#CoQA
+:CoQA rdf:type owl:NamedIndividual ,
+               :AI_Benchmarks ;
+      rdfs:isDefinedBy "A benchmark testing a system’s ability to engage in multi-turn dialogue and maintain context across questions. It evaluates conversational coherence and adaptability, essential for interactive human–AI communication." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#EvoRL_Security_Agent
+:EvoRL_Security_Agent rdf:type owl:NamedIndividual ,
+                               :Evolutionary_Reinforcement_Learning ;
+                      :EvaluatedBy :AUC_ROC ,
+                                   :BIG_bench ;
+                      :PerformsTask :Intrusion_Detection_and_Response_System ;
+                      rdfs:isDefinedBy "A reinforcement learning agent that detects and mitigates intrusions in real time through adaptive policy learning." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Evolutionary_Maintenance_Optimizer
+:Evolutionary_Maintenance_Optimizer rdf:type owl:NamedIndividual ,
+                                             <https://symb.olic.ai/Evolutionary_Neural_Networks> ;
+                                    :EvaluatedBy :HELM ,
+                                                 :Mean_Average_Precision ;
+                                    :PerformsTask :Predictive_Maintenance_and_Process_Optimization_System ;
+                                    rdfs:isDefinedBy "An industrial system using evolutionary neural networks for predictive maintenance and process optimization." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#F1_Score
+:F1_Score rdf:type owl:NamedIndividual ,
+                   :Evaluation_Measure ;
+          rdfs:isDefinedBy "F1 Score is a performance metric used in AI to evaluate how well a classification model performs on a dataset especially when the classes are imbalanced meaning one class appears much more frequently than another. It is the harmonic mean of precision and recall which combine both metrics into a single value that balances their importance." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Fuzzy_Project_Manager
+:Fuzzy_Project_Manager rdf:type owl:NamedIndividual ,
+                                <https://symb.olic.ai/Fuzzy_Expert_Systems> ;
+                       :EvaluatedBy :Accuracy ,
+                                    :HAI_Bench ;
+                       :PerformsTask :Adaptive_Decision_Support_for_Project_Management ;
+                       rdfs:isDefinedBy "An adaptive fuzzy expert system that provides decision support under uncertainty for project management tasks." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#GLUE
+:GLUE rdf:type owl:NamedIndividual ,
+               :AI_Benchmarks ;
+      rdfs:isDefinedBy "A standard benchmark suite for natural language understanding. It aggregates several language comprehension tasks (e.g., entailment, sentiment analysis, paraphrase detection) to test how well systems process and align with human linguistic capabilities." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Genetic_Fuzzy_Irrigation_Controller
+:Genetic_Fuzzy_Irrigation_Controller rdf:type owl:NamedIndividual ,
+                                              <https://symb.olic.ai/Genetic_Fuzzy_Systems> ;
+                                     :EvaluatedBy :ARC ,
+                                                  :Mean_Absolute_Error ;
+                                     :PerformsTask :Precision_Irrigation_Decision_Support_System ;
+                                     rdfs:isDefinedBy "An agricultural control system using fuzzy logic optimized by genetic algorithms for precise irrigation scheduling." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#HAI_Bench
+:HAI_Bench rdf:type owl:NamedIndividual ,
+                    :AI_Benchmarks ;
+           rdfs:isDefinedBy "A benchmark designed to evaluate how effectively AI systems collaborate with humans in decision-making tasks. It measures factors such as communication efficiency, joint task success, and the degree of human trust and control in hybrid intelligence setups." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#HELM
+:HELM rdf:type owl:NamedIndividual ,
+               :AI_Benchmarks ;
+      rdfs:isDefinedBy "An evaluation framework that goes beyond accuracy to include robustness, fairness, efficiency, and ethical considerations. It provides a multidimensional view of system performance aligned with human-centric hybrid intelligence principles." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#HumanEval
+:HumanEval rdf:type owl:NamedIndividual ,
+                    :AI_Benchmarks ;
+           rdfs:isDefinedBy "A benchmark that assesses a model’s ability to generate correct and functional code given natural-language prompts. It captures a critical aspect of hybrid intelligence" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Legal_Hybrid_Reasoner
+:Legal_Hybrid_Reasoner rdf:type owl:NamedIndividual ,
+                                <https://symb.olic.ai/Hybrid_Connectionist_Symbolic_Models> ;
+                       :EvaluatedBy :Accuracy ,
+                                    :CoQA ;
+                       :PerformsTask :Legal_Document_Reasoning_Assistant ;
+                       rdfs:isDefinedBy "A symbolic reasoning system that interprets and applies legal rules for document analysis and compliance tasks." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#MMLU
+:MMLU rdf:type owl:NamedIndividual ,
+               :AI_Benchmarks ;
+      rdfs:isDefinedBy "A comprehensive benchmark covering dozens of academic and professional domains. It evaluates a model’s factual knowledge and reasoning, testing how AI systems approach general human-level understanding across disciplines" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Mean_Absolute_Error
+:Mean_Absolute_Error rdf:type owl:NamedIndividual ,
+                              :Evaluation_Measure ;
+                     rdfs:isDefinedBy "mean absolute error is a measure of errors between paired observations expressing the same phenomenon." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Mean_Average_Precision
+:Mean_Average_Precision rdf:type owl:NamedIndividual ,
+                                 :Evaluation_Measure ;
+                        rdfs:isDefinedBy "The mean Average Precision is a widely used performance metric in information retrieval and object detection tasks in artificial intelligence. It provides a single number that summarizes the precision-recall curve, reflecting how well a model is performing across different threshold levels." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Neural_Bug_Fixer_RL
+:Neural_Bug_Fixer_RL rdf:type owl:NamedIndividual ,
+                              :Neural_Reinforcement_Learning ;
+                     :EvaluatedBy :HumanEval ,
+                                  :Mean_Absolute_Error ;
+                     :PerformsTask :Automated_Bug_Detection_and_Fix_Recommendation_System ;
+                     rdfs:isDefinedBy "A neural network–based system for automatic bug detection and repair recommendation in software development." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#Neural_Expert_Medical_Assistant
+:Neural_Expert_Medical_Assistant rdf:type owl:NamedIndividual ,
+                                          <https://symb.olic.ai/Connectionist_Expert_Systems> ;
+                                 :EvaluatedBy :F1_Score ,
+                                              :XAI_Bench ;
+                                 :PerformsTask :Medical_Diagnosis_Support_System ;
+                                 rdfs:isDefinedBy "AI diagnostic support system that combines data-driven analysis with clinical expertise." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#NeuroFuzzy_SmartEnergy_Manager
+:NeuroFuzzy_SmartEnergy_Manager rdf:type owl:NamedIndividual ,
+                                         <https://symb.olic.ai/Neuro-fuzzy_Systems> ;
+                                :EvaluatedBy :Accuracy ,
+                                             :VQA ;
+                                :PerformsTask :Smart_Home_Energy_Optimization_Platform ;
+                                rdfs:isDefinedBy "A neuro-fuzzy control platform that optimizes home energy usage based on user habits and environmental inputs." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#NeuroSymbolic_Strategy_Analyzer
+:NeuroSymbolic_Strategy_Analyzer rdf:type owl:NamedIndividual ,
+                                          <https://symb.olic.ai/Neuro-symbolic_Systems> ;
+                                 :EvaluatedBy :F1_Score ,
+                                              :GLUE ;
+                                 :PerformsTask :Customer_Sentiment_and_Strategy_Analysis_Tool ;
+                                 rdfs:isDefinedBy "A neuro-symbolic system that interprets customer sentiment and supports strategic decision-making." .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#VQA
+:VQA rdf:type owl:NamedIndividual ,
+              :AI_Benchmarks ;
+     rdfs:isDefinedBy "A multimodal benchmark where a system must answer questions about images. It assesses how well vision and language understanding are integrated" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology#XAI_Bench
+:XAI_Bench rdf:type owl:NamedIndividual ,
+                    :AI_Benchmarks ;
+           rdfs:isDefinedBy "A benchmark framework for evaluating the quality of explanations produced by AI systems. It measures interpretability, transparency, and human trust" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Adaptive_Decision_Support_for_Project_Management
+:Adaptive_Decision_Support_for_Project_Management rdf:type owl:NamedIndividual ,
+                                                           :Management ;
+                                                  rdfs:isDefinedBy """A system that assists managers in planning, scheduling, and evaluating projects by modeling uncertain factors such as risks, performance, and resource availability to improve decision-making under ambiguity.
+Rough set theory manages incomplete and imprecise project data, while fuzzy logic models qualitative assessments like risk and satisfaction levels.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Automated_Bug_Detection_and_Fix_Recommendation_System
+:Automated_Bug_Detection_and_Fix_Recommendation_System rdf:type owl:NamedIndividual ,
+                                                                :Software_Development ;
+                                                       rdfs:isDefinedBy """An intelligent software engineering tool that automatically identifies, classifies, and suggests fixes for bugs in source code by combining data-driven learning from large codebases with symbolic reasoning over programming rules and syntax.
+Integrates neural representations of code semantics with symbolic reasoning to improve interpretability and reduce false positives in automated debugging.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Customer_Sentiment_and_Strategy_Analysis_Tool
+:Customer_Sentiment_and_Strategy_Analysis_Tool rdf:type owl:NamedIndividual ,
+                                                        :Business ;
+                                               rdfs:isDefinedBy """A system that analyzes customer feedback and market data to detect sentiment trends, emerging needs, and strategic opportunities, supporting data-informed business decisions.
+Neural models process large volumes of unstructured text data, while symbolic reasoning maps insights to structured business ontologies for strategic interpretation.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Intrusion_Detection_and_Response_System
+:Intrusion_Detection_and_Response_System rdf:type owl:NamedIndividual ,
+                                                  :Security ;
+                                         rdfs:isDefinedBy """An intelligent cybersecurity platform that detects, classifies, and responds to anomalous network activities by learning evolving attack patterns and adapting defense strategies in real time.
+Neural networks identify complex intrusion signatures, and reinforcement learning enables adaptive policy updates against new or evolving cyber threats.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Legal_Document_Reasoning_Assistant
+:Legal_Document_Reasoning_Assistant rdf:type owl:NamedIndividual ,
+                                             :Law ;
+                                    rdfs:isDefinedBy """An AI-based system that interprets and cross-references legal documents, identifies relevant precedents, and supports legal reasoning or argumentation through adaptive search and logic-based inference.
+Symbolic reasoning captures formal legal rules and case structures, while reinforcement learning improves document retrieval and reasoning efficiency through experience.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Medical_Diagnosis_Support_System
+:Medical_Diagnosis_Support_System rdf:type owl:NamedIndividual ,
+                                           :Health_Care ;
+                                  rdfs:isDefinedBy """A clinical decision-support tool that assists healthcare professionals in diagnosing diseases by analyzing patient records, medical images, and laboratory data, offering interpretable diagnostic recommendations.
+Combines neural networks’ pattern recognition ability with expert rule-based reasoning to ensure both accuracy and transparency in medical decisions.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Precision_Irrigation_Decision_Support_System
+:Precision_Irrigation_Decision_Support_System rdf:type owl:NamedIndividual ,
+                                                       :Agriculture ;
+                                              rdfs:isDefinedBy """A decision-support application that determines optimal irrigation schedules and volumes by analyzing soil moisture, weather forecasts, and crop conditions, improving yield and water efficiency.
+Genetic algorithms evolve fuzzy rules to handle uncertainty in environmental conditions and optimize irrigation parameters dynamically.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Predictive_Maintenance_and_Process_Optimization_System
+:Predictive_Maintenance_and_Process_Optimization_System rdf:type owl:NamedIndividual ,
+                                                                 :Manufacturing ;
+                                                        rdfs:isDefinedBy """A manufacturing intelligence system that predicts equipment failures, schedules maintenance proactively, and optimizes production workflows to minimize downtime and costs.
+Evolutionary algorithms optimize neural network architectures and parameters for adaptive failure prediction and process control in dynamic industrial environments.""" .
+
+
+###  http://github.com/IbrahimKotob/Hybrid_Intelligence_Systems_Ontology/HISOntology/Smart_Home_Energy_Optimization_Platform
+:Smart_Home_Energy_Optimization_Platform rdf:type owl:NamedIndividual ,
+                                                  :Smart_System ;
+                                         rdfs:isDefinedBy """A self-adaptive control system that monitors environmental and user data to optimize energy consumption in smart homes, balancing comfort and efficiency in real time.
+Fuzzy logic interprets uncertain sensor data (e.g., temperature, occupancy), while reinforcement learning continuously improves energy strategies through experience.""" .
+
+
+###  Generated by the OWL API (version 4.5.29.2024-05-13T12:11:03Z) https://github.com/owlcs/owlapi
